@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess Master</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+      <radialGradient id="ivory" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0cf"/><stop offset=".6" stop-color="#d6b27a"/><stop offset="1" stop-color="#8a6435"/></radialGradient>
+      <radialGradient id="ebony" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8a7b69"/><stop offset=".45" stop-color="#453a30"/><stop offset="1" stop-color="#1d1712"/></radialGradient>
+    </svg>
+<div class="app">
+  <div class="card" id="p-black"><b id="black-name">Computer</b><time id="black-time">00:00</time></div>
+  <div class="card" id="p-white"><b>White</b><time id="white-time">00:00</time></div>
+  <div class="status"><span id="turn-indicator"></span> <span id="game-status"></span><div id="moves"></div></div>
+  <div class="stage"><div id="board" class="board"></div></div>
+  <div class="controls">
+    <button id="undo-btn">↶<small>Undo</small></button><button id="hint-btn">💡<small>Hint</small></button>
+    <button id="restart-btn">↻<small>Restart</small></button><button id="home-btn">⌂<small>Home</small></button>
+  </div>
+  <div id="chat" hidden><div id="log"></div><input id="msg" placeholder="Message" maxlength="200"><button id="send-btn">Send</button></div>
+</div>
+<div id="home">
+  <h1>Chess Master</h1>
+  <select id="level"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+  <button id="ai-btn">Play the computer</button>
+  <button id="local-btn">2 players, 1 phone</button>
+  <button id="face-btn">Face to face</button>
+  <button id="host-btn">Play online: create room</button>
+  <button id="share-btn">Share my game link</button>
+  <input id="code" placeholder="Friend’s room code" maxlength="6">
+  <button id="join-btn">Join room</button>
+  <p id="net"></p>
+</div>
+  <!-- Game Over / Lose Modal -->
+  <div id="gameover-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modal-title">Game Over!</h2>
+      <p id="modal-message">You lost the match. Watch a short ad to revive and undo your last move, or start a new game.</p>
+      <div class="modal-actions">
+        <button id="modal-watch-ad-btn" class="btn ad-btn">🎬 Watch Ad to Undo & Continue</button>
+        <button id="modal-restart-btn" class="btn secondary">New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulated Rewarded Ad Modal -->
+  <div id="ad-modal" class="modal hidden">
+    <div class="modal-content ad-box">
+      <div class="ad-badge">AD • Rewarded Video (Demo)</div>
+      <h3>Sponsored Ad Playing...</h3>
+      <p>Your game will resume automatically in <span id="ad-timer">5</span> seconds.</p>
+      <div class="progress-bar">
+        <div id="ad-progress" class="progress-fill"></div>
+      </div>
+      <p class="ad-note">(Replace this simulated modal with Google AdMob Rewarded Ad SDK in Android/GDevelop/Unity)</p>
+    </div>
+  </div>
+
+  <script src="peerjs.min.js"></script>
+  <script src="script.js"></script>
+  <script src="online.js"></script>
+<script src="ui.js"></script>
+</body></html>
