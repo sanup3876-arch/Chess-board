@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Master - Rewarded Ad Mode</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <svg width="0" height="0" style="position:absolute">
+      <radialGradient id="ivory" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf4"/><stop offset=".6" stop-color="#d9c9a8"/><stop offset="1" stop-color="#8d7856"/></radialGradient>
+      <radialGradient id="ebony" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8b93a6"/><stop offset=".45" stop-color="#343a49"/><stop offset="1" stop-color="#11131a"/></radialGradient>
+    </svg>
+    <header><h1>Chess Master</h1><p class="subtitle">Easy</p></header>
+
+    <div class="status-bar">
+      <span id="turn-indicator">Turn: White (You)</span>
+      <span id="game-status"></span>
+    </div>
+
+    <div id="board" class="board"></div>
+
+    <div class="controls">
+      <button id="restart-btn" class="btn">↻<span>Restart</span></button>
+      <button id="undo-btn" class="btn">↶<span>Undo (Ad)</span></button>
+      <button id="hint-btn" class="btn">💡<span>Hint (Ad)</span></button>
+    </div>
+  </div>
+
+  <!-- Game Over / Lose Modal -->
+  <div id="gameover-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modal-title">Game Over!</h2>
+      <p id="modal-message">You lost the match. Watch a short ad to revive and undo your last move, or start a new game.</p>
+      <div class="modal-actions">
+        <button id="modal-watch-ad-btn" class="btn ad-btn">🎬 Watch Ad to Undo & Continue</button>
+        <button id="modal-restart-btn" class="btn secondary">New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulated Rewarded Ad Modal -->
+  <div id="ad-modal" class="modal hidden">
+    <div class="modal-content ad-box">
+      <div class="ad-badge">AD • Rewarded Video (Demo)</div>
+      <h3>Sponsored Ad Playing...</h3>
+      <p>Your game will resume automatically in <span id="ad-timer">5</span> seconds.</p>
+      <div class="progress-bar">
+        <div id="ad-progress" class="progress-fill"></div>
+      </div>
+      <p class="ad-note">(Replace this simulated modal with Google AdMob Rewarded Ad SDK in Android/GDevelop/Unity)</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
